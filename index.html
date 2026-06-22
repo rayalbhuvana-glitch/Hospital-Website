@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedCare Hospital — Premium Healthcare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#eef7ff',100:'#d9edff',200:'#bce0ff',300:'#8ecdff',400:'#59b0ff',500:'#338dff',600:'#1a6df5',700:'#1357e1',800:'#1647b6',900:'#183f8f' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::selection{background:#1a6df5;color:#fff}
+    .fade-up{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+    .toast-enter{animation:toastIn .4s ease forwards}
+    .toast-exit{animation:toastOut .4s ease forwards}
+    @keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+    @keyframes toastOut{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}
+    @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.5}}
+    .pulse-dot{animation:pulse-dot 2s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .float-anim{animation:float 3s ease-in-out infinite}
+    input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(26,109,245,.2)}
+    .doctor-card:hover .doctor-img{transform:scale(1.08)}
+    .service-card:hover{transform:translateY(-6px)}
+    .ambulance-strip{background:repeating-linear-gradient(90deg,#ef4444 0,#ef4444 40px,#fbbf24 40px,#fbbf24 80px)}
+    @keyframes chatBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+    .chat-bounce{animation:chatBounce 2s ease-in-out infinite}
+    @keyframes typing{0%{opacity:.2}20%{opacity:1}100%{opacity:.2}}
+    .typing-dot{animation:typing 1.4s infinite}
+    .typing-dot:nth-child(2){animation-delay:.2s}
+    .typing-dot:nth-child(3){animation-delay:.4s}
+    .chatbot-messages::-webkit-scrollbar{width:4px}
+    .chatbot-messages::-webkit-scrollbar-thumb{background:#d4d4d8;border-radius:4px}
+  </style>
+</head>
+<body class="font-sans bg-white text-zinc-800 antialiased">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-6 right-6 z-[200] flex flex-col gap-3"></div>
+
+  <!-- Top Emergency Bar -->
+  <div class="bg-zinc-900 text-white relative z-50">
+    <div class="ambulance-strip h-1"></div>
+    <div class="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-6">
+        <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
+          <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full pulse-dot"></span>
+          Emergency 24/7
+        </span>
+        <span class="hidden sm:flex items-center gap-1.5 text-zinc-400">
+          <i data-lucide="phone" class="w-3 h-3"></i> +91 1800-123-4567
+        </span>
+        <span class="hidden md:flex items-center gap-1.5 text-zinc-400">
+          <i data-lucide="mail" class="w-3 h-3"></i> emergency@medcare.com
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#" class="text-zinc-400 hover:text-white transition-colors"><i data-lucide="facebook" class="w-3.5 h-3.5"></i></a>
+        <a href="#" class="text-zinc-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-3.5 h-3.5"></i></a>
+        <a href="#" class="text-zinc-400 hover:text-white transition-colors"><i data-lucide="twitter" class="w-3.5 h-3.5"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="sticky top-0 w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-zinc-100">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between py-3">
+      <a href="#hero" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-600/30">
+          <i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-zinc-900">Med<span class="text-brand-600">Care</span></span>
+          <span class="block text-[10px] font-medium text-zinc-400 uppercase tracking-widest -mt-0.5">Hospital & Research</span>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#hero" class="text-sm font-medium text-zinc-600 hover:text-brand-600 transition-colors">Home</a>
+        <a href="#services" class="text-sm font-medium text-zinc-600 hover:text-brand-600 transition-colors">Services</a>
+        <a href="#doctors" class="text-sm font-medium text-zinc-600 hover:text-brand-600 transition-colors">Doctors</a>
+        <a href="#appointments" class="text-sm font-medium text-zinc-600 hover:text-brand-600 transition-colors">Appointments</a>
+        <a href="#testimonials" class="text-sm font-medium text-zinc-600 hover:text-brand-600 transition-colors">Testimonials</a>
+        <a href="#contact" class="text-sm font-medium text-zinc-600 hover:text-brand-600 transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openAdmin()" class="hidden md:flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-brand-600 transition-colors px-3 py-2.5 rounded-xl hover:bg-zinc-50 border border-transparent hover:border-zinc-200">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> Admin
+        </button>
+        <a href="#appointments" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 shadow-lg shadow-brand-600/25 hover:shadow-brand-600/40 flex items-center gap-2">
+          <i data-lucide="calendar-plus" class="w-4 h-4"></i> Book Now
+        </a>
+        <button class="lg:hidden p-2 text-zinc-600 hover:bg-zinc-100 rounded-lg" onclick="toggleMobile()">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-zinc-100 bg-white px-6 py-4">
+      <div class="flex flex-col gap-1">
+        <a href="#hero" onclick="closeMobile()" class="text-sm font-medium text-zinc-600 py-2.5 px-3 rounded-lg hover:bg-zinc-50">Home</a>
+        <a href="#services" onclick="closeMobile()" class="text-sm font-medium text-zinc-600 py-2.5 px-3 rounded-lg hover:bg-zinc-50">Services</a>
+        <a href="#doctors" onclick="closeMobile()" class="text-sm font-medium text-zinc-600 py-2.5 px-3 rounded-lg hover:bg-zinc-50">Doctors</a>
+        <a href="#appointments" onclick="closeMobile()" class="text-sm font-medium text-zinc-600 py-2.5 px-3 rounded-lg hover:bg-zinc-50">Appointments</a>
+        <a href="#contact" onclick="closeMobile()" class="text-sm font-medium text-zinc-600 py-2.5 px-3 rounded-lg hover:bg-zinc-50">Contact</a>
+        <button onclick="openAdmin();closeMobile();" class="text-sm font-medium text-zinc-500 py-2.5 px-3 rounded-lg hover:bg-zinc-50 text-left flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4"></i> Admin Panel</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-[92vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://z-cdn-media.chatglm.cn/files/19957ed0-3d21-4ed8-87ac-d134b7732ff9.png?auth_key=1881539848-441242d1a8664bbe9f9594ac49222783-0-81e3269a0545fe708b2bc77d95fd3603" alt="Ambulance" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-zinc-900/95 via-zinc-900/75 to-brand-900/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-zinc-900/60 via-transparent to-transparent"></div>
+    </div>
+
+    <!-- Floating ambulance badge -->
+    <div class="absolute top-8 right-8 lg:top-16 lg:right-16 float-anim z-10 hidden md:block">
+      <div class="bg-red-500/90 backdrop-blur-sm text-white px-5 py-3 rounded-2xl shadow-2xl shadow-red-500/30 flex items-center gap-3">
+        <i data-lucide="truck" class="w-6 h-6"></i>
+        <div>
+          <p class="text-[10px] uppercase tracking-widest font-semibold opacity-80">Ambulance</p>
+          <p class="text-sm font-bold">+91 1800-123-4567</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-24">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-2 mb-6">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full pulse-dot"></span>
+            <span class="text-emerald-400 text-xs font-semibold uppercase tracking-widest">Trusted by 50,000+ Patients</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.05] mb-6">
+            Your Health,<br>Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-cyan-400">Mission</span>
+          </h1>
+          <p class="text-lg text-zinc-300 leading-relaxed mb-10 max-w-xl">
+            Experience world-class healthcare with our team of renowned specialists. 24/7 ambulance service, emergency care, and advanced treatments — we're always here for you.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#appointments" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-200 shadow-xl shadow-brand-600/30 hover:shadow-brand-600/50 text-base">
+              <i data-lucide="calendar-plus" class="w-5 h-5"></i> Book Appointment
+            </a>
+            <a href="#services" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-xl backdrop-blur-sm border border-white/20 transition-all duration-200">
+              <i data-lucide="stethoscope" class="w-5 h-5"></i> Our Services
+            </a>
+          </div>
+          <div class="flex gap-8 sm:gap-12 mt-14 pt-8 border-t border-white/10">
+            <div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-white">150<span class="text-brand-400">+</span></div>
+              <div class="text-sm text-zinc-400 mt-1">Expert Doctors</div>
+            </div>
+            <div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-white">50k<span class="text-brand-400">+</span></div>
+              <div class="text-sm text-zinc-400 mt-1">Happy Patients</div>
+            </div>
+            <div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-white">24/7</div>
+              <div class="text-sm text-zinc-400 mt-1">Ambulance</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Booking Form -->
+        <div class="hidden lg:block">
+          <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 shadow-2xl shadow-black/20 max-w-md ml-auto">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="calendar-clock" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-zinc-900">Quick Booking</h3>
+                <p class="text-xs text-zinc-500">Schedule in 30 seconds</p>
+              </div>
+            </div>
+            <form id="quick-form" class="space-y-4">
+              <input type="text" id="q-name" required placeholder="Full Name" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors">
+              <input type="tel" id="q-phone" required placeholder="Phone Number" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors">
+              <select id="q-dept" required class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors text-zinc-700">
+                <option value="">Select Department</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+                <option value="Oncology">Oncology</option>
+                <option value="Emergency Care">Emergency Care</option>
+              </select>
+              <div class="grid grid-cols-2 gap-3">
+                <input type="date" id="q-date" required class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors">
+                <select id="q-time" required class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors text-zinc-700">
+                  <option value="">Time</option>
+                  <option value="09:00 AM">09:00 AM</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="03:00 PM">03:00 PM</option>
+                  <option value="04:00 PM">04:00 PM</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3.5 rounded-xl transition-all duration-200 shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2">
+                <i data-lucide="check-circle" class="w-5 h-5"></i> Book Now
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40 z-10">
+      <span class="text-[10px] uppercase tracking-widest">Scroll</span>
+      <div class="w-5 h-8 border-2 border-white/30 rounded-full flex items-start justify-center p-1">
+        <div class="w-1 h-2 bg-white/50 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-24 md:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 fade-up">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-600 mb-3 bg-brand-50 px-4 py-1.5 rounded-full">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i> What We Offer
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-900 mb-4">Our Services</h2>
+        <p class="text-zinc-500 text-lg max-w-2xl mx-auto leading-relaxed">Comprehensive healthcare services with cutting-edge technology and compassionate care.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="fade-up service-card group bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-2xl hover:border-brand-200 transition-all duration-300 cursor-pointer relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-50 rounded-bl-[4rem] -z-0 group-hover:bg-brand-100 transition-colors"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-brand-50 group-hover:bg-brand-100 rounded-2xl flex items-center justify-center mb-5 transition-colors"><i data-lucide="heart" class="w-7 h-7 text-brand-600"></i></div>
+            <h3 class="text-lg font-bold text-zinc-900 mb-2">Cardiology</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Advanced cardiac care including interventional procedures and cardiac rehabilitation.</p>
+            <a href="#appointments" class="inline-flex items-center gap-1 text-brand-600 text-sm font-semibold mt-4 group-hover:gap-2 transition-all">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div class="fade-up service-card group bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-2xl hover:border-emerald-200 transition-all duration-300 cursor-pointer relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-[4rem] -z-0 group-hover:bg-emerald-100 transition-colors"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-emerald-50 group-hover:bg-emerald-100 rounded-2xl flex items-center justify-center mb-5 transition-colors"><i data-lucide="brain" class="w-7 h-7 text-emerald-600"></i></div>
+            <h3 class="text-lg font-bold text-zinc-900 mb-2">Neurology</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Expert diagnosis and treatment for stroke, epilepsy, and neurological disorders.</p>
+            <a href="#appointments" class="inline-flex items-center gap-1 text-emerald-600 text-sm font-semibold mt-4 group-hover:gap-2 transition-all">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div class="fade-up service-card group bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-2xl hover:border-violet-200 transition-all duration-300 cursor-pointer relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-violet-50 rounded-bl-[4rem] -z-0 group-hover:bg-violet-100 transition-colors"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-violet-50 group-hover:bg-violet-100 rounded-2xl flex items-center justify-center mb-5 transition-colors"><i data-lucide="bone" class="w-7 h-7 text-violet-600"></i></div>
+            <h3 class="text-lg font-bold text-zinc-900 mb-2">Orthopedics</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Complete musculoskeletal care from joint replacement to sports medicine.</p>
+            <a href="#appointments" class="inline-flex items-center gap-1 text-violet-600 text-sm font-semibold mt-4 group-hover:gap-2 transition-all">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div class="fade-up service-card group bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-2xl hover:border-rose-200 transition-all duration-300 cursor-pointer relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-rose-50 rounded-bl-[4rem] -z-0 group-hover:bg-rose-100 transition-colors"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-rose-50 group-hover:bg-rose-100 rounded-2xl flex items-center justify-center mb-5 transition-colors"><i data-lucide="baby" class="w-7 h-7 text-rose-500"></i></div>
+            <h3 class="text-lg font-bold text-zinc-900 mb-2">Pediatrics</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Specialized care for infants, children, and adolescents in a child-friendly environment.</p>
+            <a href="#appointments" class="inline-flex items-center gap-1 text-rose-500 text-sm font-semibold mt-4 group-hover:gap-2 transition-all">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div class="fade-up service-card group bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-2xl hover:border-amber-200 transition-all duration-300 cursor-pointer relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-amber-50 rounded-bl-[4rem] -z-0 group-hover:bg-amber-100 transition-colors"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-amber-50 group-hover:bg-amber-100 rounded-2xl flex items-center justify-center mb-5 transition-colors"><i data-lucide="eye" class="w-7 h-7 text-amber-600"></i></div>
+            <h3 class="text-lg font-bold text-zinc-900 mb-2">Ophthalmology</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Comprehensive eye care from routine exams to advanced surgical procedures.</p>
+            <a href="#appointments" class="inline-flex items-center gap-1 text-amber-600 text-sm font-semibold mt-4 group-hover:gap-2 transition-all">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div class="fade-up service-card group bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-2xl hover:border-cyan-200 transition-all duration-300 cursor-pointer relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-50 rounded-bl-[4rem] -z-0 group-hover:bg-cyan-100 transition-colors"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-cyan-50 group-hover:bg-cyan-100 rounded-2xl flex items-center justify-center mb-5 transition-colors"><i data-lucide="stethoscope" class="w-7 h-7 text-cyan-600"></i></div>
+            <h3 class="text-lg font-bold text-zinc-900 mb-2">General Medicine</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Primary healthcare including preventive care, diagnosis, and treatment.</p>
+            <a href="#appointments" class="inline-flex items-center gap-1 text-cyan-600 text-sm font-semibold mt-4 group-hover:gap-2 transition-all">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div class="fade-up service-card group bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-2xl hover:border-pink-200 transition-all duration-300 cursor-pointer relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-pink-50 rounded-bl-[4rem] -z-0 group-hover:bg-pink-100 transition-colors"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-pink-50 group-hover:bg-pink-100 rounded-2xl flex items-center justify-center mb-5 transition-colors"><i data-lucide="ribbon" class="w-7 h-7 text-pink-600"></i></div>
+            <h3 class="text-lg font-bold text-zinc-900 mb-2">Oncology</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">State-of-the-art cancer treatment with personalized therapy plans.</p>
+            <a href="#appointments" class="inline-flex items-center gap-1 text-pink-600 text-sm font-semibold mt-4 group-hover:gap-2 transition-all">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div class="fade-up service-card group bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-2xl hover:border-red-200 transition-all duration-300 cursor-pointer relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-red-50 rounded-bl-[4rem] -z-0 group-hover:bg-red-100 transition-colors"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-red-50 group-hover:bg-red-100 rounded-2xl flex items-center justify-center mb-5 transition-colors"><i data-lucide="siren" class="w-7 h-7 text-red-600"></i></div>
+            <h3 class="text-lg font-bold text-zinc-900 mb-2">Emergency Care</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">24/7 emergency services with fully equipped trauma center and ambulance fleet.</p>
+            <a href="#appointments" class="inline-flex items-center gap-1 text-red-600 text-sm font-semibold mt-4 group-hover:gap-2 transition-all">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors Section -->
+  <section id="doctors" class="py-24 md:py-32 bg-zinc-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 fade-up">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-600 mb-3 bg-brand-50 px-4 py-1.5 rounded-full">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i> Expert Team
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-900 mb-4">Our Doctors</h2>
+        <p class="text-zinc-500 text-lg max-w-2xl mx-auto leading-relaxed">Meet our renowned specialists dedicated to providing exceptional patient care.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="doctors-grid"></div>
+    </div>
+  </section>
+
+  <!-- Appointment Booking Section -->
+  <section id="appointments" class="py-24 md:py-32 bg-white relative overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-50 rounded-full blur-3xl opacity-50"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-emerald-50 rounded-full blur-3xl opacity-50"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <div class="fade-up">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-600 mb-3 bg-brand-50 px-4 py-1.5 rounded-full">
+            <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Schedule Visit
+          </span>
+          <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-900 mb-6">Book Your<br>Appointment</h2>
+          <p class="text-zinc-500 text-lg leading-relaxed mb-10">Schedule your visit with our expert doctors. Choose your preferred department, doctor, date, and time.</p>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-brand-50 rounded-2xl flex items-center justify-center flex-shrink-0"><i data-lucide="clock" class="w-6 h-6 text-brand-600"></i></div>
+              <div><h4 class="font-bold text-zinc-900 mb-1">Quick Scheduling</h4><p class="text-sm text-zinc-500">Book your appointment in under 2 minutes.</p></div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0"><i data-lucide="calendar-check" class="w-6 h-6 text-emerald-600"></i></div>
+              <div><h4 class="font-bold text-zinc-900 mb-1">Instant Confirmation</h4><p class="text-sm text-zinc-500">Receive immediate confirmation via email and SMS.</p></div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-violet-50 rounded-2xl flex items-center justify-center flex-shrink-0"><i data-lucide="shield-check" class="w-6 h-6 text-violet-600"></i></div>
+              <div><h4 class="font-bold text-zinc-900 mb-1">Secure & Private</h4><p class="text-sm text-zinc-500">Your health information is always protected.</p></div>
+            </div>
+          </div>
+          <div class="mt-12 p-6 bg-gradient-to-r from-zinc-900 to-zinc-800 rounded-2xl flex items-center gap-5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-2xl"></div>
+            <div class="w-14 h-14 bg-red-500/20 rounded-2xl flex items-center justify-center flex-shrink-0 relative z-10"><i data-lucide="phone-call" class="w-7 h-7 text-red-400"></i></div>
+            <div class="relative z-10">
+              <p class="text-sm text-zinc-400">Emergency? Call us 24/7</p>
+              <p class="text-xl font-bold text-white">+91 1800-123-4567</p>
+            </div>
+          </div>
+        </div>
+        <div class="fade-up">
+          <form id="appointment-form" class="bg-white border border-zinc-200 rounded-3xl p-8 shadow-2xl shadow-zinc-200/50">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center"><i data-lucide="clipboard-list" class="w-5 h-5 text-white"></i></div>
+              <div><h3 class="text-xl font-bold text-zinc-900">Patient Details</h3><p class="text-xs text-zinc-500">Fill in your information below</p></div>
+            </div>
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">First Name <span class="text-red-400">*</span></label><input type="text" id="fname" required placeholder="John" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors"></div>
+                <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">Last Name <span class="text-red-400">*</span></label><input type="text" id="lname" required placeholder="Doe" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors"></div>
+              </div>
+              <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">Email <span class="text-red-400">*</span></label><input type="email" id="email" required placeholder="john@example.com" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors"></div>
+              <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">Phone <span class="text-red-400">*</span></label><input type="tel" id="phone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors"></div>
+              <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">Department <span class="text-red-400">*</span></label>
+                  <select id="department" required class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors text-zinc-700">
+                    <option value="">Select</option><option value="Cardiology">Cardiology</option><option value="Neurology">Neurology</option><option value="Orthopedics">Orthopedics</option><option value="Pediatrics">Pediatrics</option><option value="Ophthalmology">Ophthalmology</option><option value="General Medicine">General Medicine</option><option value="Oncology">Oncology</option><option value="Emergency Care">Emergency Care</option>
+                  </select>
+                </div>
+                <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">Doctor</label>
+                  <select id="doctor-select" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors text-zinc-700"><option value="">Any Available</option></select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">Date <span class="text-red-400">*</span></label><input type="date" id="appt-date" required class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors"></div>
+                <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">Time <span class="text-red-400">*</span></label>
+                  <select id="appt-time" required class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors text-zinc-700">
+                    <option value="">Select</option><option value="09:00 AM">09:00 AM</option><option value="09:30 AM">09:30 AM</option><option value="10:00 AM">10:00 AM</option><option value="10:30 AM">10:30 AM</option><option value="11:00 AM">11:00 AM</option><option value="11:30 AM">11:30 AM</option><option value="12:00 PM">12:00 PM</option><option value="02:00 PM">02:00 PM</option><option value="02:30 PM">02:30 PM</option><option value="03:00 PM">03:00 PM</option><option value="03:30 PM">03:30 PM</option><option value="04:00 PM">04:00 PM</option><option value="04:30 PM">04:30 PM</option><option value="05:00 PM">05:00 PM</option>
+                  </select>
+                </div>
+              </div>
+              <div><label class="text-sm font-medium text-zinc-700 mb-1.5 block">Reason for Visit</label><textarea id="reason" rows="3" placeholder="Briefly describe your symptoms..." class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors resize-none"></textarea></div>
+              <button type="submit" id="submit-btn" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 rounded-xl transition-all duration-200 shadow-lg shadow-brand-600/20 hover:shadow-brand-600/40 flex items-center justify-center gap-2 text-base">
+                <i data-lucide="calendar-plus" class="w-5 h-5"></i> Confirm Appointment
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 md:py-32 bg-zinc-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5"><div class="absolute top-20 left-20 w-72 h-72 bg-brand-500 rounded-full blur-3xl"></div><div class="absolute bottom-20 right-20 w-96 h-96 bg-brand-700 rounded-full blur-3xl"></div></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-16 fade-up">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-400 mb-3 bg-brand-400/10 px-4 py-1.5 rounded-full"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Testimonials</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">What Patients Say</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="fade-up bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors">
+          <div class="flex gap-1 mb-4"><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i></div>
+          <p class="text-zinc-300 text-sm leading-relaxed mb-6">"The cardiology team saved my father's life. Every staff member was professional and compassionate. Forever grateful to Dr. Taware!"</p>
+          <div class="flex items-center gap-3"><img src="https://picsum.photos/seed/patient-sarah/80/80.jpg" class="w-10 h-10 rounded-full object-cover" alt=""><div><p class="text-sm font-semibold text-white">Sarah Mitchell</p><p class="text-xs text-zinc-500">Cardiology Patient</p></div></div>
+        </div>
+        <div class="fade-up bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors">
+          <div class="flex gap-1 mb-4"><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i></div>
+          <p class="text-zinc-300 text-sm leading-relaxed mb-6">"Dr. Shinde explained my knee surgery so clearly. The orthopedics team is world-class. I'm back to running marathons without pain!"</p>
+          <div class="flex items-center gap-3"><img src="https://picsum.photos/seed/patient-mike/80/80.jpg" class="w-10 h-10 rounded-full object-cover" alt=""><div><p class="text-sm font-semibold text-white">Michael Torres</p><p class="text-xs text-zinc-500">Orthopedics Patient</p></div></div>
+        </div>
+        <div class="fade-up bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors">
+          <div class="flex gap-1 mb-4"><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i></div>
+          <p class="text-zinc-300 text-sm leading-relaxed mb-6">"Online booking was so easy! Dr. Nayanraj was thorough and kind. My kids actually look forward to their check-ups now."</p>
+          <div class="flex items-center gap-3"><img src="https://picsum.photos/seed/patient-emily/80/80.jpg" class="w-10 h-10 rounded-full object-cover" alt=""><div><p class="text-sm font-semibold text-white">Emily Rodriguez</p><p class="text-xs text-zinc-500">Pediatrics Patient Family</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 md:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 fade-up">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-600 mb-3 bg-brand-50 px-4 py-1.5 rounded-full"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Get In Touch</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-900 mb-4">Contact Us</h2>
+        <p class="text-zinc-500 text-lg max-w-xl mx-auto">Have questions? Reach out to us or chat with our AI assistant for instant help.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="fade-up text-center p-8 bg-zinc-50 rounded-2xl hover:shadow-lg transition-shadow">
+          <div class="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i data-lucide="map-pin" class="w-7 h-7 text-brand-600"></i></div>
+          <h4 class="font-bold text-zinc-900 mb-2">Visit Us</h4>
+          <p class="text-sm text-zinc-500">123 Healthcare Blvd,<br>Medical District, Mumbai 400001</p>
+        </div>
+        <div class="fade-up text-center p-8 bg-zinc-50 rounded-2xl hover:shadow-lg transition-shadow">
+          <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i data-lucide="phone" class="w-7 h-7 text-emerald-600"></i></div>
+          <h4 class="font-bold text-zinc-900 mb-2">Call Us</h4>
+          <p class="text-sm text-zinc-500">Main: +91 1800-123-4567<br>Emergency: +91 1800-765-4321</p>
+        </div>
+        <div class="fade-up text-center p-8 bg-gradient-to-br from-brand-50 to-cyan-50 rounded-2xl hover:shadow-lg transition-shadow border border-brand-100">
+          <div class="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i data-lucide="bot" class="w-7 h-7 text-brand-600"></i></div>
+          <h4 class="font-bold text-zinc-900 mb-2">AI Chat Assistant</h4>
+          <p class="text-sm text-zinc-500 mb-4">Get instant answers 24/7</p>
+          <button onclick="toggleChatbot()" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Start Chat
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-900 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-zinc-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center"><i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i></div>
+            <span class="text-xl font-extrabold text-white">Med<span class="text-brand-400">Care</span></span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed mb-6">Providing world-class healthcare with compassion and innovation since 1998.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 bg-zinc-800 rounded-lg flex items-center justify-center hover:bg-brand-600 transition-colors"><i data-lucide="facebook" class="w-4 h-4 text-zinc-400"></i></a>
+            <a href="#" class="w-9 h-9 bg-zinc-800 rounded-lg flex items-center justify-center hover:bg-brand-600 transition-colors"><i data-lucide="instagram" class="w-4 h-4 text-zinc-400"></i></a>
+            <a href="#" class="w-9 h-9 bg-zinc-800 rounded-lg flex items-center justify-center hover:bg-brand-600 transition-colors"><i data-lucide="twitter" class="w-4 h-4 text-zinc-400"></i></a>
+            <a href="#" class="w-9 h-9 bg-zinc-800 rounded-lg flex items-center justify-center hover:bg-brand-600 transition-colors"><i data-lucide="linkedin" class="w-4 h-4 text-zinc-400"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Quick Links</h4>
+          <div class="space-y-2.5">
+            <a href="#services" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Our Services</a>
+            <a href="#doctors" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Find a Doctor</a>
+            <a href="#appointments" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Book Appointment</a>
+            <a href="#contact" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Contact Us</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Departments</h4>
+          <div class="space-y-2.5">
+            <a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Cardiology</a>
+            <a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Neurology</a>
+            <a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Orthopedics</a>
+            <a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Oncology</a>
+            <a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors block">Emergency Care</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Working Hours</h4>
+          <div class="space-y-2.5 text-sm text-zinc-500">
+            <p>Mon – Fri: 8:00 AM – 8:00 PM</p>
+            <p>Saturday: 9:00 AM – 5:00 PM</p>
+            <p>Sunday: 10:00 AM – 2:00 PM</p>
+            <p class="text-emerald-400 font-semibold flex items-center gap-1.5 mt-3"><span class="w-1.5 h-1.5 bg-emerald-400 rounded-full pulse-dot"></span> Emergency: 24/7</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 gap-4">
+        <p class="text-xs text-zinc-600">© 2024 MedCare Hospital & Research Centre. All rights reserved.</p>
+        <div class="flex gap-6 text-xs text-zinc-600">
+          <a href="#" class="hover:text-brand-400 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-brand-400 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Chatbot Widget -->
+  <div id="chatbot-widget" class="fixed bottom-6 right-6 z-[90]">
+    <!-- Toggle Button -->
+    <button id="chatbot-toggle" onclick="toggleChatbot()" class="w-16 h-16 bg-brand-600 hover:bg-brand-700 text-white rounded-full shadow-2xl shadow-brand-600/40 flex items-center justify-center transition-all duration-300 chat-bounce">
+      <i data-lucide="message-circle" class="w-7 h-7" id="chatbot-icon-open"></i>
+    </button>
+    <!-- Unread badge -->
+    <span id="chatbot-badge" class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center hidden">1</span>
+
+    <!-- Chat Window -->
+    <div id="chatbot-window" class="hidden absolute bottom-20 right-0 w-[380px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-zinc-200 overflow-hidden" style="height:520px;">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-brand-600 to-brand-700 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold">MedCare AI Assistant</h4>
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full pulse-dot"></span>
+              <span class="text-[11px] text-white/80">Online • Replies instantly</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="toggleChatbot()" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center transition-colors">
+          <i data-lucide="minus" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="chatbot-messages" class="chatbot-messages overflow-y-auto px-5 py-4 space-y-4" style="height:370px;"></div>
+
+      <!-- Quick Actions -->
+      <div id="chatbot-quick" class="px-5 py-2 border-t border-zinc-100 flex gap-2 overflow-x-auto">
+        <button onclick="sendQuickMessage('Book appointment')" class="flex-shrink-0 text-xs font-medium bg-brand-50 text-brand-600 px-3 py-1.5 rounded-full hover:bg-brand-100 transition-colors">📅 Book appointment</button>
+        <button onclick="sendQuickMessage('Our doctors')" class="flex-shrink-0 text-xs font-medium bg-brand-50 text-brand-600 px-3 py-1.5 rounded-full hover:bg-brand-100 transition-colors">👨‍⚕️ Our doctors</button>
+        <button onclick="sendQuickMessage('Emergency')" class="flex-shrink-0 text-xs font-medium bg-red-50 text-red-600 px-3 py-1.5 rounded-full hover:bg-red-100 transition-colors">🚑 Emergency</button>
+        <button onclick="sendQuickMessage('Working hours')" class="flex-shrink-0 text-xs font-medium bg-brand-50 text-brand-600 px-3 py-1.5 rounded-full hover:bg-brand-100 transition-colors">🕐 Hours</button>
+      </div>
+
+      <!-- Input -->
+      <div class="px-5 py-3 border-t border-zinc-100 flex items-center gap-3">
+        <input type="text" id="chatbot-input" placeholder="Type your message..." class="flex-1 px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors" onkeydown="if(event.key==='Enter')sendChatMessage()">
+        <button onclick="sendChatMessage()" class="w-10 h-10 bg-brand-600 hover:bg-brand-700 text-white rounded-xl flex items-center justify-center transition-colors flex-shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeAdmin()"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-3xl bg-white shadow-2xl overflow-y-auto z-10">
+      <div class="sticky top-0 bg-white z-20 border-b border-zinc-200 px-8 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-brand-100 rounded-xl flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i></div>
+          <div><h3 class="text-lg font-bold text-zinc-900">Admin Dashboard</h3><p class="text-xs text-zinc-500">Manage all appointments</p></div>
+        </div>
+        <button onclick="closeAdmin()" class="w-10 h-10 rounded-lg hover:bg-zinc-100 flex items-center justify-center transition-colors"><i data-lucide="x" class="w-5 h-5 text-zinc-500"></i></button>
+      </div>
+      <div id="admin-login" class="p-8">
+        <div class="max-w-sm mx-auto text-center py-16">
+          <div class="w-16 h-16 bg-zinc-100 rounded-2xl flex items-center justify-center mx-auto mb-6"><i data-lucide="lock" class="w-8 h-8 text-zinc-400"></i></div>
+          <h4 class="text-xl font-bold text-zinc-900 mb-2">Admin Login</h4>
+          <p class="text-sm text-zinc-500 mb-8">Enter credentials to access the dashboard</p>
+          <div class="space-y-4">
+            <input type="text" id="admin-user" placeholder="Username" value="admin" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors">
+            <input type="password" id="admin-pass" placeholder="Password" value="admin" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:border-brand-500 transition-colors">
+            <button onclick="adminLogin()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-xl transition-colors flex items-center justify-center gap-2"><i data-lucide="log-in" class="w-4 h-4"></i> Sign In</button>
+            <p class="text-xs text-zinc-400">Default: admin / admin</p>
+          </div>
+        </div>
+      </div>
+      <div id="admin-dashboard" class="p-8 hidden">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          <div class="bg-brand-50 rounded-xl p-5 text-center"><p class="text-xs font-medium text-brand-600 uppercase tracking-wider mb-1">Total</p><p class="text-2xl font-extrabold text-brand-700" id="stat-total">0</p></div>
+          <div class="bg-emerald-50 rounded-xl p-5 text-center"><p class="text-xs font-medium text-emerald-600 uppercase tracking-wider mb-1">Confirmed</p><p class="text-2xl font-extrabold text-emerald-700" id="stat-confirmed">0</p></div>
+          <div class="bg-amber-50 rounded-xl p-5 text-center"><p class="text-xs font-medium text-amber-600 uppercase tracking-wider mb-1">Pending</p><p class="text-2xl font-extrabold text-amber-700" id="stat-pending">0</p></div>
+          <div class="bg-zinc-100 rounded-xl p-5 text-center"><p class="text-xs font-medium text-zinc-600 uppercase tracking-wider mb-1">Completed</p><p class="text-2xl font-extrabold text-zinc-700" id="stat-completed">0</p></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <select id="admin-filter" onchange="renderAdminTable()" class="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-sm focus:border-brand-500 transition-colors">
+            <option value="all">All</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="cancelled">Cancelled</option><option value="completed">Completed</option>
+          </select>
+          <input type="text" id="admin-search" placeholder="Search patient..." oninput="renderAdminTable()" class="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-sm focus:border-brand-500 transition-colors flex-1 min-w-[180px]">
+          <button onclick="exportCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-brand-600 hover:text-brand-700 px-4 py-2 rounded-lg hover:bg-brand-50 transition-colors border border-brand-200"><i data-lucide="download" class="w-4 h-4"></i> Export CSV</button>
+        </div>
+        <div class="border border-zinc-200 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-zinc-50"><tr>
+                <th class="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 py-3">ID</th>
+                <th class="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 py-3">Patient</th>
+                <th class="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 py-3">Dept / Doctor</th>
+                <th class="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 py-3">Date/Time</th>
+                <th class="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 py-3">Status</th>
+                <th class="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 py-3">Actions</th>
+              </tr></thead>
+              <tbody id="admin-table-body" class="divide-y divide-zinc-100"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="no-appointments" class="hidden text-center py-16"><i data-lucide="calendar-x" class="w-12 h-12 text-zinc-300 mx-auto mb-4"></i><p class="text-zinc-500 font-medium">No appointments found</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appointment Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-[150] hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDetail()"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-6 pointer-events-none">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto pointer-events-auto">
+        <div class="px-8 py-6 border-b border-zinc-100 flex items-center justify-between sticky top-0 bg-white z-10">
+          <h3 class="text-lg font-bold text-zinc-900">Appointment Details</h3>
+          <button onclick="closeDetail()" class="w-9 h-9 rounded-lg hover:bg-zinc-100 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5 text-zinc-400"></i></button>
+        </div>
+        <div id="detail-content" class="p-8"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DOCTOR DATA WITH YOUR IMAGES ====================
+    const doctors = [
+      {
+        id:1, name:"Dr. Abhilash Taware", specialty:"Cardiology", experience:"20+ Years",
+        education:"MBBS, MD — Cardiology",
+        image:"https://z-cdn-media.chatglm.cn/files/9458a69d-db65-4eae-853c-14b97601457e.png?auth_key=1881539848-fa245ac124164bb68219883b0c4c00d1-0-5f775303b6641ce894879b113976aa00",
+        rating:4.9, reviews:324, bio:"Specialist in interventional cardiology with 20+ years experience in complex cardiac procedures."
+      },
+      {
+        id:2, name:"Dr. James Wilson", specialty:"General Medicine", experience:"15+ Years",
+        education:"MBBS, DNB — Internal Medicine",
+        image:"https://z-cdn-media.chatglm.cn/files/ed154f0e-df64-45e2-b91f-6dd55cd2746a.jpeg?auth_key=1881539848-dd7aaf1c17c248ca82966e321db81bb6-0-683c6330318ef5373d72aab191216e37",
+        rating:4.8, reviews:256, bio:"Expert in internal medicine and primary healthcare with a patient-first approach."
+      },
+      {
+        id:3, name:"Dr. Nayanraj", specialty:"Pediatrics", experience:"12+ Years",
+        education:"MBBS, DCH — Pediatrics",
+        image:"https://z-cdn-media.chatglm.cn/files/8a21578e-3870-4b84-b211-aa7de3b0dd64.jpeg?auth_key=1881539848-2e43e20df1e648dabfe2c342cb916894-0-2f30ab9c24d9e1a0dcc2a6ae2547be3c",
+        rating:4.8, reviews:201, bio:"Dedicated pediatrician providing compassionate care for infants, children, and adolescents."
+      },
+      {
+        id:4, name:"Dr. Siddheshwar Shinde", specialty:"Orthopedics", experience:"18+ Years",
+        education:"MBBS, MS — Orthopedic Surgery",
+        image:"https://z-cdn-media.chatglm.cn/files/4499a35a-868f-4ce0-b1b0-c3d7f9dfd242.png?auth_key=1881539848-2d663b456b7944b09a25f105893e6143-0-4bcc2fc8945060268cc6389ac5f2ba39",
+        rating:4.9, reviews:298, bio:"Renowned orthopedic surgeon specializing in joint replacement and sports medicine."
+      }
+    ];
+
+    // ==================== BACKEND ====================
+    const DB_KEY='medcare_appointments';
+    function getDB(){const d=localStorage.getItem(DB_KEY);return d?JSON.parse(d):[];}
+    function saveDB(d){localStorage.setItem(DB_KEY,JSON.stringify(d));}
+    function createAppointment(a){const db=getDB();a.id='MC-'+Date.now().toString(36).toUpperCase();a.createdAt=new Date().toISOString();a.status='pending';db.unshift(a);saveDB(db);return a;}
+    function updateAppointmentStatus(id,s){const db=getDB();const i=db.findIndex(a=>a.id===id);if(i!==-1){db[i].status=s;db[i].updatedAt=new Date().toISOString();saveDB(db);return true;}return false;}
+    function deleteAppointment(id){saveDB(getDB().filter(a=>a.id!==id));}
+    function getAppointments(f='all'){const db=getDB();return f==='all'?db:db.filter(a=>a.status===f);}
+
+    // ==================== RENDER DOCTORS ====================
+    function renderDoctors(){
+      const grid=document.getElementById('doctors-grid');
+      const select=document.getElementById('doctor-select');
+      const sc={'Cardiology':{bg:'bg-brand-600',light:'bg-brand-50',text:'text-brand-600',border:'border-brand-200'},'General Medicine':{bg:'bg-cyan-600',light:'bg-cyan-50',text:'text-cyan-600',border:'border-cyan-200'},'Pediatrics':{bg:'bg-rose-500',light:'bg-rose-50',text:'text-rose-500',border:'border-rose-200'},'Orthopedics':{bg:'bg-violet-600',light:'bg-violet-50',text:'text-violet-600',border:'border-violet-200'}};
+      grid.innerHTML=doctors.map(doc=>{
+        const c=sc[doc.specialty]||{bg:'bg-brand-600',light:'bg-brand-50',text:'text-brand-600',border:'border-brand-200'};
+        return `
+        <div class="fade-up doctor-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-zinc-100 hover:${c.border}">
+          <div class="relative h-72 overflow-hidden bg-zinc-100">
+            <img src="${doc.image}" alt="${doc.name}" class="doctor-img w-full h-full object-cover object-top transition-transform duration-700" onerror="this.src='https://picsum.photos/seed/${doc.name.replace(/\s/g,'')}/400/400.jpg'">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+            <div class="absolute top-4 right-4"><span class="inline-flex items-center gap-1 ${c.bg} text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg">${doc.specialty}</span></div>
+            <div class="absolute bottom-4 left-4 right-4"><h3 class="text-xl font-bold text-white mb-0.5">${doc.name}</h3><p class="text-sm text-zinc-300">${doc.education}</p></div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-zinc-500 mb-4">${doc.bio}</p>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1"><i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i><span class="text-sm font-bold text-zinc-900">${doc.rating}</span><span class="text-xs text-zinc-400">(${doc.reviews})</span></div>
+              <span class="inline-flex items-center gap-1 text-xs text-zinc-500"><i data-lucide="briefcase" class="w-3.5 h-3.5"></i>${doc.experience}</span>
+            </div>
+            <button onclick="bookWithDoctor('${doc.name}','${doc.specialty}')" class="w-full py-3 ${c.light} ${c.text} text-sm font-bold rounded-xl hover:${c.bg} hover:text-white transition-all duration-200 flex items-center justify-center gap-2"><i data-lucide="calendar-plus" class="w-4 h-4"></i>Book Appointment</button>
+          </div>
+        </div>`;
+      }).join('');
+      select.innerHTML='<option value="">Any Available Doctor</option>'+doctors.map(d=>`<option value="${d.name}">${d.name} — ${d.specialty}</option>`).join('');
+      lucide.createIcons();
+    }
+    function bookWithDoctor(n,d){document.getElementById('doctor-select').value=n;document.getElementById('department').value=d;document.getElementById('appointments').scrollIntoView({behavior:'smooth'});}
+
+    // ==================== FORMS ====================
+    document.getElementById('appointment-form').addEventListener('submit',function(e){
+      e.preventDefault();const btn=document.getElementById('submit-btn');
+      btn.innerHTML='<svg class="animate-spin w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" opacity="0.25"/><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" opacity="0.75"/></svg> Processing...';btn.disabled=true;
+      setTimeout(()=>{
+        const a={firstName:document.getElementById('fname').value.trim(),lastName:document.getElementById('lname').value.trim(),email:document.getElementById('email').value.trim(),phone:document.getElementById('phone').value.trim(),department:document.getElementById('department').value,doctor:document.getElementById('doctor-select').value||'Any Available',date:document.getElementById('appt-date').value,time:document.getElementById('appt-time').value,reason:document.getElementById('reason').value.trim()};
+        const today=new Date();today.setHours(0,0,0,0);
+        if(new Date(a.date)<today){showToast('Please select a future date.','error');btn.innerHTML='<i data-lucide="calendar-plus" class="w-5 h-5"></i> Confirm Appointment';btn.disabled=false;lucide.createIcons();return;}
+        const r=createAppointment(a);showToast(`Appointment booked! ID: ${r.id}. Confirmation sent to ${a.email}`,'success');this.reset();btn.innerHTML='<i data-lucide="calendar-plus" class="w-5 h-5"></i> Confirm Appointment';btn.disabled=false;lucide.createIcons();
+      },800);
+    });
+
+    document.getElementById('quick-form').addEventListener('submit',function(e){
+      e.preventDefault();const parts=document.getElementById('q-name').value.trim().split(' ');
+      const a={firstName:parts[0]||'',lastName:parts.slice(1).join(' ')||'',email:'',phone:document.getElementById('q-phone').value.trim(),department:document.getElementById('q-dept').value,doctor:'Any Available',date:document.getElementById('q-date').value,time:document.getElementById('q-time').value,reason:''};
+      const today=new Date();today.setHours(0,0,0,0);if(new Date(a.date)<today){showToast('Please select a future date.','error');return;}
+      const r=createAppointment(a);showToast(`Quick booking done! ID: ${r.id}`,'success');this.reset();document.getElementById('appointments').scrollIntoView({behavior:'smooth'});
+    });
+
+    const todayStr=new Date().toISOString().split('T')[0];
+    document.getElementById('appt-date').min=todayStr;
+    document.getElementById('q-date').min=todayStr;
+    document.getElementById('department').addEventListener('change',function(){
+      const d=this.value,s=document.getElementById('doctor-select'),f=d?doctors.filter(x=>x.specialty===d):doctors;
+      s.innerHTML='<option value="">Any Available Doctor</option>'+f.map(x=>`<option value="${x.name}">${x.name} — ${x.specialty}</option>`).join('');
+    });
+
+    // ==================== ADMIN ====================
+    let isAdminLoggedIn=false;
+    function openAdmin(){document.getElementById('admin-modal').classList.remove('hidden');document.body.style.overflow='hidden';if(isAdminLoggedIn){document.getElementById('admin-login').classList.add('hidden');document.getElementById('admin-dashboard').classList.remove('hidden');renderAdminTable();}}
+    function closeAdmin(){document.getElementById('admin-modal').classList.add('hidden');document.body.style.overflow='';}
+    function adminLogin(){if(document.getElementById('admin-user').value==='admin'&&document.getElementById('admin-pass').value==='admin'){isAdminLoggedIn=true;document.getElementById('admin-login').classList.add('hidden');document.getElementById('admin-dashboard').classList.remove('hidden');renderAdminTable();showToast('Welcome, Admin!','success');}else{showToast('Invalid credentials.','error');}}
+
+    function renderAdminTable(){
+      const f=document.getElementById('admin-filter').value,s=(document.getElementById('admin-search').value||'').toLowerCase();
+      let data=getAppointments(f);if(s)data=data.filter(a=>(`${a.firstName} ${a.lastName}`).toLowerCase().includes(s));
+      const all=getDB();document.getElementById('stat-total').textContent=all.length;document.getElementById('stat-confirmed').textContent=all.filter(a=>a.status==='confirmed').length;document.getElementById('stat-pending').textContent=all.filter(a=>a.status==='pending').length;document.getElementById('stat-completed').textContent=all.filter(a=>a.status==='completed').length;
+      const tbody=document.getElementById('admin-table-body'),noAppt=document.getElementById('no-appointments');
+      if(!data.length){tbody.innerHTML='';noAppt.classList.remove('hidden');return;}
+      noAppt.classList.add('hidden');
+      const sc={pending:'bg-amber-100 text-amber-700',confirmed:'bg-emerald-100 text-emerald-700',cancelled:'bg-red-100 text-red-700',completed:'bg-zinc-100 text-zinc-700'};
+      tbody.innerHTML=data.map(a=>`<tr class="hover:bg-zinc-50 transition-colors">
+        <td class="px-4 py-3"><span class="text-xs font-mono text-zinc-400">${a.id}</span></td>
+        <td class="px-4 py-3"><p class="text-sm font-semibold text-zinc-900">${a.firstName} ${a.lastName}</p><p class="text-xs text-zinc-400">${a.phone}</p></td>
+        <td class="px-4 py-3"><span class="text-sm text-zinc-700">${a.department}</span><p class="text-xs text-zinc-400">${a.doctor}</p></td>
+        <td class="px-4 py-3"><p class="text-sm text-zinc-700">${formatDate(a.date)}</p><p class="text-xs text-zinc-400">${a.time}</p></td>
+        <td class="px-4 py-3"><span class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full ${sc[a.status]||'bg-zinc-100 text-zinc-600'}">${a.status.charAt(0).toUpperCase()+a.status.slice(1)}</span></td>
+        <td class="px-4 py-3"><div class="flex items-center gap-1">
+          <button onclick="viewDetail('${a.id}')" title="View" class="w-8 h-8 rounded-lg hover:bg-zinc-100 flex items-center justify-center"><i data-lucide="eye" class="w-4 h-4 text-zinc-500"></i></button>
+          ${a.status==='pending'?`<button onclick="changeStatus('${a.id}','confirmed')" title="Confirm" class="w-8 h-8 rounded-lg hover:bg-emerald-50 flex items-center justify-center"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i></button>`:''}
+          ${a.status==='confirmed'?`<button onclick="changeStatus('${a.id}','completed')" title="Complete" class="w-8 h-8 rounded-lg hover:bg-brand-50 flex items-center justify-center"><i data-lucide="check-check" class="w-4 h-4 text-brand-600"></i></button>`:''}
+          ${a.status!=='cancelled'&&a.status!=='completed'?`<button onclick="changeStatus('${a.id}','cancelled')" title="Cancel" class="w-8 h-8 rounded-lg hover:bg-red-50 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4 text-red-500"></i></button>`:''}
+          <button onclick="removeAppointment('${a.id}')" title="Delete" class="w-8 h-8 rounded-lg hover:bg-red-50 flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4 text-red-400"></i></button>
+        </div></td></tr>`).join('');
+      lucide.createIcons();
+    }
+    function changeStatus(id,s){updateAppointmentStatus(id,s);renderAdminTable();showToast(`Appointment ${s}.`,'success');}
+    function removeAppointment(id){if(confirm('Delete this appointment?')){deleteAppointment(id);renderAdminTable();showToast('Deleted.','info');}}
+    function viewDetail(id){
+      const a=getDB().find(x=>x.id===id);if(!a)return;
+      const sc={pending:'bg-amber-100 text-amber-700 border-amber-200',confirmed:'bg-emerald-100 text-emerald-700 border-emerald-200',cancelled:'bg-red-100 text-red-700 border-red-200',completed:'bg-zinc-100 text-zinc-700 border-zinc-200'};
+      document.getElementById('detail-content').innerHTML=`<div class="space-y-5">
+        <div class="flex items-center justify-between"><span class="text-sm font-mono text-zinc-400">${a.id}</span><span class="text-xs font-semibold px-3 py-1 rounded-full border ${sc[a.status]}">${a.status.toUpperCase()}</span></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-zinc-50 rounded-xl p-4"><p class="text-xs text-zinc-400 mb-1">Patient</p><p class="text-sm font-semibold text-zinc-900">${a.firstName} ${a.lastName}</p></div>
+          <div class="bg-zinc-50 rounded-xl p-4"><p class="text-xs text-zinc-400 mb-1">Phone</p><p class="text-sm font-semibold text-zinc-900">${a.phone}</p></div>
+          <div class="bg-zinc-50 rounded-xl p-4 col-span-2"><p class="text-xs text-zinc-400 mb-1">Email</p><p class="text-sm font-semibold text-zinc-900">${a.email||'N/A'}</p></div>
+          <div class="bg-zinc-50 rounded-xl p-4"><p class="text-xs text-zinc-400 mb-1">Department</p><p class="text-sm font-semibold text-zinc-900">${a.department}</p></div>
+          <div class="bg-zinc-50 rounded-xl p-4"><p class="text-xs text-zinc-400 mb-1">Doctor</p><p class="text-sm font-semibold text-zinc-900">${a.doctor}</p></div>
+          <div class="bg-zinc-50 rounded-xl p-4"><p class="text-xs text-zinc-400 mb-1">Date</p><p class="text-sm font-semibold text-zinc-900">${formatDate(a.date)}</p></div>
+          <div class="bg-zinc-50 rounded-xl p-4"><p class="text-xs text-zinc-400 mb-1">Time</p><p class="text-sm font-semibold text-zinc-900">${a.time}</p></div>
+        </div>
+        ${a.reason?`<div class="bg-zinc-50 rounded-xl p-4"><p class="text-xs text-zinc-400 mb-1">Reason</p><p class="text-sm text-zinc-700">${a.reason}</p></div>`:''}
+        <div class="bg-zinc-50 rounded-xl p-4"><p class="text-xs text-zinc-400 mb-1">Booked On</p><p class="text-sm text-zinc-700">${new Date(a.createdAt).toLocaleString()}</p></div>
+        <div class="flex gap-3 pt-2">
+          ${a.status==='pending'?`<button onclick="changeStatus('${a.id}','confirmed');closeDetail();renderAdminTable();" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-3 rounded-xl transition-colors">Confirm</button>`:''}
+          ${a.status==='confirmed'?`<button onclick="changeStatus('${a.id}','completed');closeDetail();renderAdminTable();" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold py-3 rounded-xl transition-colors">Complete</button>`:''}
+          ${a.status!=='cancelled'&&a.status!=='completed'?`<button onclick="changeStatus('${a.id}','cancelled');closeDetail();renderAdminTable();" class="flex-1 bg-white border border-red-200 text-red-600 text-sm font-semibold py-3 rounded-xl hover:bg-red-50 transition-colors">Cancel</button>`:''}
+        </div></div>`;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+    function closeDetail(){document.getElementById('detail-modal').classList.add('hidden');}
+    function exportCSV(){const d=getDB();if(!d.length){showToast('No data.','error');return;}const h=['ID','First Name','Last Name','Email','Phone','Department','Doctor','Date','Time','Status','Reason','Created'];const r=d.map(a=>[a.id,a.firstName,a.lastName,a.email,a.phone,a.department,a.doctor,a.date,a.time,a.status,a.reason,a.createdAt]);const csv=[h,...r].map(x=>x.map(c=>`"${(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');const b=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download=`medcare-${new Date().toISOString().slice(0,10)}.csv`;l.click();URL.revokeObjectURL(u);showToast('CSV exported!','success');}
+
+    // ==================== AI CHATBOT ====================
+    let chatOpen = false;
+    let chatInitialized = false;
+
+    function toggleChatbot(){
+      chatOpen = !chatOpen;
+      const win = document.getElementById('chatbot-window');
+      const btn = document.getElementById('chatbot-toggle');
+      const badge = document.getElementById('chatbot-badge');
+      if(chatOpen){
+        win.classList.remove('hidden');
+        btn.classList.remove('chat-bounce');
+        badge.classList.add('hidden');
+        if(!chatInitialized){ initChat(); chatInitialized=true; }
+        document.getElementById('chatbot-input').focus();
+      } else {
+        win.classList.add('hidden');
+      }
+    }
+
+    function initChat(){
+      const msgs = document.getElementById('chatbot-messages');
+      addBotMessage("👋 Hello! I'm **MedCare AI Assistant**. I can help you with:\n\n• Booking appointments\n• Doctor information\n• Department details\n• Emergency contacts\n• Working hours\n\nHow can I help you today?");
+    }
+
+    function addBotMessage(text){
+      const msgs = document.getElementById('chatbot-messages');
+      const div = document.createElement('div');
+      div.className = 'flex gap-2.5 items-start';
+      // Format text with basic markdown
+      let html = text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+      div.innerHTML = `
+        <div class="w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i data-lucide="bot" class="w-4 h-4 text-brand-600"></i>
+        </div>
+        <div class="bg-zinc-50 border border-zinc-100 rounded-2xl rounded-tl-sm px-4 py-3 max-w-[280px]">
+          <p class="text-sm text-zinc-700 leading-relaxed">${html}</p>
+        </div>`;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function addUserMessage(text){
+      const msgs = document.getElementById('chatbot-messages');
+      const div = document.createElement('div');
+      div.className = 'flex gap-2.5 items-start justify-end';
+      div.innerHTML = `
+        <div class="bg-brand-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 max-w-[280px]">
+          <p class="text-sm leading-relaxed">${text}</p>
+        </div>
+        <div class="w-8 h-8 bg-zinc-200 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i data-lucide="user" class="w-4 h-4 text-zinc-500"></i>
+        </div>`;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function showTyping(){
+      const msgs = document.getElementById('chatbot-messages');
+      const div = document.createElement('div');
+      div.id = 'typing-indicator';
+      div.className = 'flex gap-2.5 items-start';
+      div.innerHTML = `
+        <div class="w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i data-lucide="bot" class="w-4 h-4 text-brand-600"></i>
+        </div>
+        <div class="bg-zinc-50 border border-zinc-100 rounded-2xl rounded-tl-sm px-4 py-3">
+          <div class="flex gap-1">
+            <span class="typing-dot w-2 h-2 bg-zinc-400 rounded-full"></span>
+            <span class="typing-dot w-2 h-2 bg-zinc-400 rounded-full"></span>
+            <span class="typing-dot w-2 h-2 bg-zinc-400 rounded-full"></span>
+          </div>
+        </div>`;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function removeTyping(){
+      const el = document.getElementById('typing-indicator');
+      if(el) el.remove();
+    }
+
+    function sendQuickMessage(text){
+      document.getElementById('chatbot-input').value = text;
+      sendChatMessage();
+    }
+
+    function sendChatMessage(){
+      const input = document.getElementById('chatbot-input');
+      const text = input.value.trim();
+      if(!text) return;
+      addUserMessage(text);
+      input.value = '';
+      showTyping();
+      // Simulate AI thinking delay
+      setTimeout(() => {
+        removeTyping();
+        const response = generateAIResponse(text);
+        addBotMessage(response);
+      }, 600 + Math.random() * 800);
+    }
+
+    function generateAIResponse(input){
+      const q = input.toLowerCase();
+
+      // Greetings
+      if(/^(hi|hello|hey|good\s*(morning|afternoon|evening)|namaste)/i.test(q)){
+        return "Hello! 😊 Welcome to **MedCare Hospital**. How can I assist you today? You can ask me about our doctors, services, appointments, or emergency contacts.";
+      }
+
+      // Thanks
+      if(/^(thanks|thank you|thx|ty)/i.test(q)){
+        return "You're welcome! 😊 Is there anything else I can help you with? I'm here 24/7.";
+      }
+
+      // Bye
+      if(/^(bye|goodbye|see you)/i.test(q)){
+        return "Goodbye! Take care of your health. 💙 Remember, we're available 24/7 for emergencies. Don't hesitate to reach out anytime!";
+      }
+
+      // Book appointment
+      if(/book|appointment|schedule|visit|consult/i.test(q)){
+        return "📅 I'd love to help you book an appointment!\n\nYou can:\n\n1. **Scroll down** to the appointment form on this page\n2. **Call us** at +91 1800-123-4567\n3. **Quick book** using the form in the hero section\n\nOur departments: Cardiology, Neurology, Orthopedics, Pediatrics, General Medicine, Ophthalmology, Oncology, and Emergency Care.\n\nWould you like to know about a specific doctor?";
+      }
+
+      // Doctors
+      if(/doctor|dr\.|specialist|physician/i.test(q)){
+        let response = "👨‍⚕️ Our expert doctors:\n\n";
+        doctors.forEach(d => {
+          response += `• **${d.name}** — ${d.specialty} (${d.experience} exp, ⭐ ${d.rating})\n`;
+        });
+        response += "\nWould you like to **book an appointment** with any of them?";
+        return response;
+      }
+
+      // Specific doctor queries
+      if(/abhilash|taware/i.test(q)){
+        return "🫀 **Dr. Abhilash Taware** is our lead Cardiologist with **20+ years** of experience.\n\n• Specialty: Cardiology\n• Rating: ⭐ 4.9/5 (324 reviews)\n• Education: MBBS, MD — Cardiology\n\nWould you like to **book an appointment** with Dr. Taware?";
+      }
+      if(/nayanraj/i.test(q)){
+        return "👶 **Dr. Nayanraj** is our expert Pediatrician with **12+ years** of experience.\n\n• Specialty: Pediatrics\n• Rating: ⭐ 4.8/5 (201 reviews)\n• Education: MBBS, DCH — Pediatrics\n\nWould you like to **book an appointment** with Dr. Nayanraj?";
+      }
+      if(/shinde|siddheshwar/i.test(q)){
+        return "🦴 **Dr. Siddheshwar Shinde** is our renowned Orthopedic Surgeon with **18+ years** of experience.\n\n• Specialty: Orthopedics\n• Rating: ⭐ 4.9/5 (298 reviews)\n• Education: MBBS, MS — Orthopedic Surgery\n\nWould you like to **book an appointment** with Dr. Shinde?";
+      }
+      if(/wilson|james/i.test(q)){
+        return "💊 **Dr. James Wilson** is our General Medicine specialist with **15+ years** of experience.\n\n• Specialty: General Medicine\n• Rating: ⭐ 4.8/5 (256 reviews)\n• Education: MBBS, DNB — Internal Medicine\n\nWould you like to **book an appointment** with Dr. Wilson?";
+      }
+
+      // Emergency
+      if(/emergency|ambulance|urgent|accident|critical|icu/i.test(q)){
+        return "🚑 **EMERGENCY SERVICES — 24/7**\n\n• **Ambulance**: +91 1800-123-4567\n• **Emergency Wing**: +91 1800-765-4321\n• **Trauma Center**: Open round the clock\n\n🚨 Our ambulance fleet is always ready. Please call immediately if it's an emergency — don't wait!\n\nAmbulance arrives within **15-20 minutes** in city limits.";
+      }
+
+      // Working hours
+      if(/hour|time|open|close|timing|schedule|when/i.test(q)){
+        return "🕐 **Working Hours**\n\n• **Mon – Fri**: 8:00 AM – 8:00 PM\n• **Saturday**: 9:00 AM – 5:00 PM\n• **Sunday**: 10:00 AM – 2:00 PM\n• **Emergency**: 24/7 ⚡\n• **Ambulance**: 24/7 🚑\n\nOPD registrations close 30 minutes before closing time.";
+      }
+
+      // Departments/Services
+      if(/department|service|special|cardiology|neurology|orthopedic|pediatric|ophthalmology|oncology|eye|cancer|heart|brain|bone|child/i.test(q)){
+        return "🏥 **Our Departments & Services**\n\n• 🫀 **Cardiology** — Heart care & cardiac surgery\n• 🧠 **Neurology** — Brain & nervous system\n• 🦴 **Orthopedics** — Bones & joints\n• 👶 **Pediatrics** — Child healthcare\n• 👁️ **Ophthalmology** — Eye care\n• 💊 **General Medicine** — Primary care\n• 🎗️ **Oncology** — Cancer treatment\n• 🚑 **Emergency Care** — 24/7 trauma\n\nWhich department would you like to know more about?";
+      }
+
+      // Cardiology specific
+      if(/heart|cardiac|cardio|chest pain/i.test(q)){
+        return "🫀 **Cardiology Department**\n\nLed by **Dr. Abhilash Taware** with 20+ years experience.\n\nServices include:\n• Interventional Cardiology\n• Cardiac Surgery\n• ECG, Echo, Stress Test\n• Cardiac Rehabilitation\n• Pacemaker Implantation\n\n⚠️ If you're experiencing chest pain, please call emergency immediately: **+91 1800-123-4567**";
+      }
+
+      // Orthopedics specific
+      if(/knee|joint|bone|fracture|back pain|spine|sport/i.test(q)){
+        return "🦴 **Orthopedics Department**\n\nLed by **Dr. Siddheshwar Shinde** with 18+ years experience.\n\nServices include:\n• Joint Replacement (Knee/Hip)\n• Sports Medicine\n• Spine Surgery\n• Fracture Management\n• Arthroscopy\n\nBook an appointment for consultation!";
+      }
+
+      // Pediatrics
+      if(/child|kid|baby|infant|children|pediatric/i.test(q)){
+        return "👶 **Pediatrics Department**\n\nLed by **Dr. Nayanraj** with 12+ years experience.\n\nServices include:\n• Newborn Care\n• Vaccinations\n• Growth & Development\n• Child Nutrition\n• Pediatric Emergencies\n\nWe provide a child-friendly environment! 🧸";
+      }
+
+      // Contact
+      if(/contact|phone|email|address|location|reach|call/i.test(q)){
+        return "📞 **Contact Information**\n\n• **Phone**: +91 1800-123-4567\n• **Emergency**: +91 1800-765-4321\n• **Email**: info@medcare.com\n• **Address**: 123 Healthcare Blvd, Medical District, Mumbai 400001\n\nOr just scroll down to the **Contact section** for more details!";
+      }
+
+      // Fees/Cost
+      if(/fee|cost|price|charge|payment|insurance|money/i.test(q)){
+        return "💰 **Regarding Fees**\n\nConsultation fees vary by department:\n• **General Medicine**: ₹500\n• **Specialist Consultation**: ₹800-1500\n• **Emergency**: Based on treatment\n\nWe accept:\n• Cash & Cards\n• All major insurance providers\n• CGHS/ESHS panels\n\nFor detailed pricing, please call **+91 1800-123-4567**.";
+      }
+
+      // Covid
+      if(/covid|corona|virus|vaccine/i.test(q)){
+        return "🛡️ **COVID-19 Information**\n\n• Vaccination available at our center\n• RT-PCR testing available\n• Isolation ward equipped\n• Follow all safety protocols\n\nFor COVID-related queries, call our helpline: **+91 1800-123-4567**";
+      }
+
+      // Blood
+      if(/blood|donat|bank/i.test(q)){
+        return "🩸 **Blood Bank**\n\nOur hospital has a 24/7 blood bank with all blood groups available.\n\n• Blood donation camps every month\n• Component separation facility\n• Emergency blood arrangement\n\nCall: **+91 1800-123-4567** for availability.";
+      }
+
+      // Default / Fallback
+      return "I appreciate your question! 🤔\n\nI can help you with:\n• **Appointments** — How to book a visit\n• **Doctors** — Info about our specialists\n• **Departments** — Services we offer\n• **Emergency** — Ambulance & urgent care\n• **Working Hours** — When we're open\n• **Contact** — Phone, email, address\n• **Fees** — Consultation charges\n\nCould you please rephrase your question, or choose one of the above topics?";
+    }
+
+    // ==================== UTILITIES ====================
+    function formatDate(d){if(!d)return'';return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'});}
+
+    function showToast(msg,type='info'){
+      const c=document.getElementById('toast-container');
+      const colors={success:'bg-emerald-600',error:'bg-red-600',info:'bg-brand-600'};
+      const icons={success:'check-circle',error:'alert-circle',info:'info'};
+      const t=document.createElement('div');
+      t.className=`toast-enter flex items-start gap-3 ${colors[type]} text-white px-5 py-4 rounded-xl shadow-2xl min-w-[300px] max-w-md`;
+      t.innerHTML=`<i data-lucide="${icons[type]}" class="w-5 h-5 flex-shrink-0 mt-0.5"></i><p class="text-sm font-medium flex-1">${msg}</p><button onclick="this.parentElement.remove()" class="ml-2 opacity-70 hover:opacity-100 transition-opacity flex-shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>`;
+      c.appendChild(t);lucide.createIcons();
+      setTimeout(()=>{t.classList.remove('toast-enter');t.classList.add('toast-exit');setTimeout(()=>t.remove(),400);},5000);
+    }
+
+    function toggleMobile(){document.getElementById('mobile-menu').classList.toggle('hidden');}
+    function closeMobile(){document.getElementById('mobile-menu').classList.add('hidden');}
+
+    function handleScrollAnimations(){document.querySelectorAll('.fade-up').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('visible');});}
+    window.addEventListener('scroll',handleScrollAnimations);
+
+    // Show badge after 5 seconds
+    setTimeout(()=>{
+      if(!chatOpen){
+        const badge=document.getElementById('chatbot-badge');
+        badge.classList.remove('hidden');
+      }
+    },5000);
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      renderDoctors();
+      handleScrollAnimations();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
